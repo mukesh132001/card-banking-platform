@@ -1,0 +1,4 @@
+# Keep the wrapper runnable on Linux CI even when committed from Windows.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
