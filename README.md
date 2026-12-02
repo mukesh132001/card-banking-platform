@@ -25,7 +25,7 @@ flowchart LR
 
 | Layer | Tools |
 | --- | --- |
-| Front end | Angular 17+, TypeScript, RxJS (portal) · React 18, Redux Toolkit / React Query (alerts UI) |
+| Front end | Angular 17+, TypeScript, RxJS (portal) · React 18, Redux Toolkit / React Query (alerts UI) · Kotlin, Jetpack Compose (Android app) |
 | Back end | Java 21, Spring Boot 3, Spring Security (JWT), Spring Data JPA, Spring for Apache Kafka |
 | Messaging | Apache Kafka, Avro + Schema Registry, dead-letter topics |
 | Data | PostgreSQL (ledger), MongoDB (alerts), Redis (cache), Flyway migrations |
@@ -39,6 +39,7 @@ flowchart LR
 ```
 portal/                  Angular customer portal
 alerts-ui/               React live fraud-alerts dashboard
+mobile-android/          Android app (Kotlin, Jetpack Compose): login, accounts, transactions
 services/
   account-service/       Spring Boot: accounts, transfers, auth
   fraud-service/         Kafka consumer: rule-based fraud scoring
@@ -67,6 +68,14 @@ React 18 + TypeScript (Vite) feed of fraud alerts pushed over Server-Sent Events
 
 ```bash
 cd alerts-ui && npm install && npm run dev   # http://localhost:5173
+```
+
+## Android app (Kotlin + Jetpack Compose)
+
+A customer app on the same account-service API: login with automatic token refresh and lockout messages, accounts with balances, and transactions with infinite scroll. JUnit tests cover the token refresh against a fake server (MockWebServer), and Compose UI tests run on the JVM with Robolectric, so CI needs no emulator. Details: [mobile-android/README.md](mobile-android/README.md).
+
+```bash
+cd mobile-android && ./gradlew testDebugUnitTest assembleDebug   # or open the folder in Android Studio
 ```
 
 ## Run locally
